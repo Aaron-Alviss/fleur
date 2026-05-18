@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlowerScan AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="style.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">🌿</div>
+        <div>
+          <h1>FlowerScan AI</h1>
+          <p>Détection intelligente des maladies des fleurs et plantes.</p>
+        </div>
+      </div>
+      <button id="adminToggle" class="button button-secondary">Voir le tableau de bord</button>
+    </header>
+
+    <main>
+      <section class="hero-panel">
+        <div class="hero-copy">
+          <span class="eyebrow">Analyse visuelle avancée</span>
+          <h2>Scannez une fleur ou une feuille et obtenez un diagnostic rapide.</h2>
+          <p>FlowerScan AI utilise la caméra, l’upload mobile/desktop et un modèle d’IA Keras pour détecter l’état des plantes.</p>
+          <div class="hero-actions">
+            <button id="openCamera" class="button button-primary">Ouvrir la caméra</button>
+            <button id="uploadImage" class="button button-secondary">Importer une image</button>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="status-pill">Prêt à analyser</div>
+          <div class="hero-stat">
+            <strong>5</strong>
+            <span>classes de maladies</span>
+          </div>
+          <div class="hero-stat">
+            <strong>Responsive</strong>
+            <span>Mobile & Desktop</span>
+          </div>
+          <div class="hero-stat">
+            <strong>Interface</strong>
+            <span>Moderne et fluide</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="scan-panel">
+        <div class="panel-header">
+          <div>
+            <h3>Système de scan</h3>
+            <p>Capturez depuis la webcam ou importez une image existante.</p>
+          </div>
+        </div>
+
+        <div class="scan-grid">
+          <div class="card camera-card">
+            <div class="card-title">Caméra en direct</div>
+            <video id="video" autoplay playsinline muted></video>
+            <button id="captureButton" class="button button-primary">Capturer une photo</button>
+          </div>
+
+          <div class="card upload-card">
+            <div class="card-title">Importer une image</div>
+            <input id="fileInput" type="file" accept="image/*" hidden />
+            <button id="pickFileButton" class="button button-outline">Choisir un fichier</button>
+            <div class="upload-hint">JPG, PNG ou JPEG</div>
+          </div>
+
+          <div class="card preview-card">
+            <div class="card-title">Aperçu avant analyse</div>
+            <div class="image-preview" id="previewWrapper">
+              <span>Aucune image sélectionnée</span>
+              <img id="previewImage" alt="Prévisualisation" class="hidden" />
+            </div>
+            <button id="analyzeButton" class="button button-primary disabled" disabled>Analyser l’image</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="result-panel" aria-live="polite">
+        <div class="result-card">
+          <div class="result-header">
+            <h3>Résultat de l’analyse</h3>
+            <span class="result-tag">Cette application ne remplace pas un expert agricole.</span>
+          </div>
+          <div class="result-body" id="resultBody">
+            <p class="hint">Commencez par capturer ou importer une image pour obtenir un diagnostic.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="dashboard-panel hidden" id="dashboardPanel">
+        <div class="dashboard-header">
+          <h3>Tableau de bord admin</h3>
+          <p>Historique des scans, tendances des maladies et dernières images.</p>
+        </div>
+        <div class="dashboard-grid">
+          <div class="stat-card">
+            <span class="stat-label">Scans totaux</span>
+            <strong id="totalScans">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Maladies détectées</span>
+            <strong id="diseasesDetected">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Images récentes</span>
+            <strong id="recentImages">0</strong>
+          </div>
+        </div>
+        <div class="history-table-wrapper">
+          <table class="history-table">
+            <thead>
+              <tr><th>Date</th><th>Diagnostic</th><th>Confiance</th><th>Image</th></tr>
+            </thead>
+            <tbody id="historyBody">
+              <tr><td colspan="4">Aucun scan effectué pour le moment.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="loader-overlay hidden" id="loader">
+    <div class="loader-card">
+      <div class="spinner"></div>
+      <p>Analyse en cours… Merci de patienter.</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
